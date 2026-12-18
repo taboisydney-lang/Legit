@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Is This Business? — Jua Kama Ni Legit Kabla Hujatuma Pesa</title>
+  <style>
+    :root {
+      --green: #0F8A43;
+      --green-dark: #09612E;
+      --green-light: #E8F7EE;
+      --green-border: #B7E4C7;
+      --white: #FFFFFF;
+      --bg: #F5FAF7;
+      --text: #132A1C;
+      --muted: #4E6657;
+      --yellow-bg: #FEF3C7;
+      --yellow-text: #92400E;
+      --yellow-border: #F59E0B;
+      --red-bg: #FEE2E2;
+      --red-text: #991B1B;
+      --red-border: #EF4444;
+      --shadow: 0 6px 20px rgba(15, 138, 67, 0.10);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 84px;
+    }
+
+    /* Top Header */
+    .topbar {
+      background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 100%);
+      color: var(--white);
+      padding: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    .topbar-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--white);
+      color: var(--green);
+      font-weight: 900;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .brand small {
+      font-size: 12px;
+      opacity: 0.9;
+      display: block;
+    }
+
+    .top-btn {
+      background: rgba(255, 255, 255, 0.18);
+      color: var(--white);
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+      animation: fadeIn 0.2s ease-in;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: var(--white);
+      border: 2px solid var(--green-border);
+      border-radius: var(--radius);
+      padding: 22px 18px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: var(--green-light);
+      color: var(--green-dark);
+      font-weight: 800;
+      font-size: 12px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero h2 {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--text);
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .hero p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Home Cards */
+    .cards-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .feature-card {
+      background: var(--white);
+      border: 2px solid var(--green-border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .feature-card:active {
+      transform: scale(0.99);
+    }
+
+    .feature-card:hover {
+      border-color: var(--green);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--green-dark);
+    }
+
+    .price-pill {
+      background: var(--green);
+      color: var(--white);
+      font-weight: 800;
+      font-size: 14px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .card-desc {
+      font-size: 15px;
+      color: var(--text);
+      margin-bottom: 14px;
+      font-weight: 500;
+    }
+
+    /* Big Buttons */
+    .btn {
+      width: 100%;
+      min-height: 52px;
+      border: none;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 18px;
+      transition: background 0.15s ease, opacity 0.15s ease;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--green);
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      background: var(--green-dark);
+    }
+
+    .btn-secondary {
+      background: var(--green-light);
+      color: var(--green-dark);
+      border: 2px solid var(--green-border);
+    }
+
+    .btn-danger {
+      background: #DC2626;
+      color: var(--white);
+    }
+
+    .btn-outline {
+      background: var(--white);
+      color: var(--text);
+      border: 2px solid #D1DBD5;
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    /* Forms & Panels */
+    .panel {
+      background: var(--white);
+      border: 2px solid var(--green-border);
+      border-radius: var(--radius);
+      padding: 20px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      gap: 8px;
+    }
+
+    .panel-header h2 {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--green-dark);
+    }
+
+    .back-link {
+      background: var(--green-light);
+      color: var(--green-dark);
+      border: none;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      min-height: 50px;
+      padding: 12px 14px;
+      font-size: 16px;
+      border: 2px solid #CFE0D5;
+      border-radius: 12px;
+      background: var(--white);
+      color: var(--text);
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--green);
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+      display: block;
+    }
+
+    /* Loading & Alerts */
+    .loading-box {
+      background: var(--green-light);
+      border: 2px solid var(--green);
+      border-radius: var(--radius);
+      padding: 24px 16px;
+      text-align: center;
+      margin-top: 14px;
+    }
+
+    .spinner {
+      width: 44px;
+      height: 44px;
+      border: 5px solid #CBEAD7;
+      border-top-color: var(--green);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 12px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .error-box {
+      background: var(--red-bg);
+      border: 2px solid var(--red-border);
+      color: var(--red-text);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      text-align: center;
+      margin-top: 14px;
+      font-weight: 700;
+    }
+
+    .success-box {
+      background: var(--green-light);
+      border: 2px solid var(--green);
+      color: var(--green-dark);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-top: 14px;
+      font-weight: 700;
+    }
+
+    /* Business Result Card */
+    .result-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 20px 16px;
+      box-shadow: var(--shadow);
+      border: 3px solid var(--green);
+    }
+
+    .result-card.LEGIT { border-color: #0F8A43; }
+    .result-card.CAUTION { border-color: #F59E0B; }
+    .result-card.SCAM { border-color: #DC2626; }
+
+    .status-banner {
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .status-banner.LEGIT {
+      background: #DCFCE7;
+      color: #14532D;
+    }
+    .status-banner.CAUTION {
+      background: var(--yellow-bg);
+      color: var(--yellow-text);
+    }
+    .status-banner.SCAM {
+      background: var(--red-bg);
+      color: var(--red-text);
+    }
+
+    .status-label {
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+    }
+
+    .score-num {
+      font-size: 18px;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+
+    .info-row {
+      padding: 10px 0;
+      border-bottom: 1px solid #E5EFE9;
+    }
+
+    .info-row:last-child {
+      border-bottom: none;
+    }
+
+    .info-key {
+      font-size: 12px;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    .info-val {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      margin-top: 2px;
+      word-break: break-word;
+    }
+
+    /* Skill Pills & Legit Links */
+    .skill-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .skill-pill {
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 2px solid var(--green-border);
+      background: var(--white);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .skill-pill.active {
+      background: var(--green);
+      color: var(--white);
+      border-color: var(--green);
+    }
+
+    .locked-card {
+      background: #F1F6F3;
+      border: 2px dashed #9AC5AB;
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 12px;
+      text-align: center;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .link-card {
+      background: var(--white);
+      border: 2px solid var(--green);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .link-card h3 {
+      color: var(--green-dark);
+      font-size: 18px;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    .link-card p {
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+
+    /* Course Cards & Lessons */
+    .course-card {
+      background: var(--white);
+      border: 2px solid var(--green-border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .badge-unlocked {
+      background: #DCFCE7;
+      color: #14532D;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .badge-locked {
+      background: #FEE2E2;
+      color: #991B1B;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .lesson-card {
+      background: var(--bg);
+      border: 1.5px solid var(--green-border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .lesson-card h4 {
+      color: var(--green-dark);
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .lesson-card p {
+      font-size: 14px;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--white);
+      border-top: 2px solid var(--green-border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 4px;
+      z-index: 60;
+    }
+
+    .nav-item {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 10px;
+    }
+
+    .nav-item.active {
+      color: var(--green);
+      background: var(--green-light);
+    }
+
+    .nav-icon {
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" onclick="showSection('home')">
+        <div class="brand-badge">✓</div>
+        <div>
+          <h1>Is This Business?</h1>
+          <small>Kenya Scam Checker &amp; Legit Jobs</small>
+        </div>
+      </div>
+      <button class="top-btn" onclick="showSection('report')">Report Scam</button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- 1. HOME SECTION -->
+    <section id="sec-home" class="section active">
+      <div class="hero">
+        <span class="hero-tag">🇰🇪 HAKUNA LOGIN • M-PESA READY</span>
+        <h2>Angalia Kama Business Ni Legit Kabla Hujatuma Pesa</h2>
+        <p>Epuka matapeli Kenya. Angalia kampuni, pata links za kazi za ukweli, au jifunze ujuzi wa kuingiza kipato mtandaoni.</p>
+      </div>
+
+      <div class="cards-grid">
+        <!-- Card 1 -->
+        <div class="feature-card" onclick="showSection('check')">
+          <div class="card-top">
+            <span class="card-title">1. CHECK BUSINESS</span>
+            <span class="price-pill">3 KES</span>
+          </div>
+          <p class="card-desc">Jua kama ni LEGIT au SCAM</p>
+          <button class="btn btn-primary" type="button">Angalia Sasa — 3 KES</button>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="feature-card" onclick="showSection('links')">
+          <div class="card-top">
+            <span class="card-title">2. PATA LINKS ZA KAZI</span>
+            <span class="price-pill">3 KES</span>
+          </div>
+          <p class="card-desc">Pata Links 3 za Legit kwa skill yako</p>
+          <button class="btn btn-primary" type="button">Pata Links 3 — 3 KES</button>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="feature-card" onclick="showSection('skills')">
+          <div class="card-top">
+            <span class="card-title">3. SKILLS / COURSES</span>
+            <span class="price-pill">50 KES</span>
+          </div>
+          <p class="card-desc">Jifunze skill, upate kazi</p>
+          <button class="btn btn-primary" type="button">Chagua Course — 50 KES</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. CHECK BUSINESS (3 KES) -->
+    <section id="sec-check" class="section">
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Check Business — 3 KES</h2>
+          <button class="back-link" onclick="showSection('home')">← Nyumbani</button>
+        </div>
+
+        <form id="checkForm" onsubmit="handleCheckBusinessSubmit(event)">
+          <div class="form-group">
+            <label for="bizQuery">Business Name / Phone / Till / Link</label>
+            <input
+              type="text"
+              id="bizQuery"
+              placeholder="Mfano: Upwork, Forex Lipa 5000, 0712..., https://..."
+              required
+            />
+            <span class="hint">Andika jina la biashara, namba ya simu, Till au website link.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="checkMpesaPhone">Namba Yako ya M-Pesa (07XX)</label>
+            <input
+              type="tel"
+              id="checkMpesaPhone"
+              placeholder="0712345678"
+              required
+            />
+            <span class="hint">Utapokea M-Pesa STK Push ya 3 KES kwenye simu yako.</span>
+          </div>
+
+          <button type="submit" id="btnPayCheck" class="btn btn-primary">Lipa 3 KES</button>
+        </form>
+
+        <div id="checkStatusArea"></div>
+      </div>
+
+      <div id="checkResultArea"></div>
+    </section>
+
+    <!-- 3. PATA LINKS ZA KAZI (3 KES) -->
+    <section id="sec-links" class="section">
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Pata Links za Kazi — 3 KES</h2>
+          <button class="back-link" onclick="showSection('home')">← Nyumbani</button>
+        </div>
+
+        <div class="form-group">
+          <label>1. Chagua Skill Category Yako:</label>
+          <div class="skill-pills" id="skillCategoryPills">
+            <button type="button" class="skill-pill active" data-skill="Article Writing" onclick="selectLinkSkill(this)">Article Writing</button>
+            <button type="button" class="skill-pill" data-skill="Proofreading" onclick="selectLinkSkill(this)">Proofreading</button>
+            <button type="button" class="skill-pill" data-skill="Graphic Design" onclick="selectLinkSkill(this)">Graphic Design</button>
+            <button type="button" class="skill-pill" data-skill="Transcription" onclick="selectLinkSkill(this)">Transcription</button>
+            <button type="button" class="skill-pill" data-skill="Virtual Assistant" onclick="selectLinkSkill(this)">Virtual Assistant</button>
+          </div>
+        </div>
+
+        <form id="linksForm" onsubmit="handleLegitLinksSubmit(event)">
+          <div class="form-group">
+            <label for="linksMpesaPhone">2. Weka Namba ya M-Pesa (07XX)</label>
+            <input
+              type="tel"
+              id="linksMpesaPhone"
+              placeholder="0712345678"
+              required
+            />
+            <span class="hint">AI itafanya utafiti na kukupa links 3 za ukweli za <strong id="selectedSkillLabel">Article Writing</strong>.</span>
+          </div>
+
+          <button type="submit" id="btnPayLinks" class="btn btn-primary">Lipa 3 KES</button>
+        </form>
+
+        <div id="linksStatusArea"></div>
+      </div>
+
+      <!-- Locked / Unlocked Links Area -->
+      <div id="linksDisplayArea">
+        <div class="locked-card">🔒 Link #1 — Lipa 3 KES ili uone links</div>
+        <div class="locked-card">🔒 Link #2 — Lipa 3 KES ili uone links</div>
+        <div class="locked-card">🔒 Link #3 — Lipa 3 KES ili uone links</div>
+      </div>
+    </section>
+
+    <!-- 4. SKILLS / COURSES (50 KES each) -->
+    <section id="sec-skills" class="section">
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Skills / Courses — 50 KES</h2>
+          <button class="back-link" onclick="showSection('home')">← Nyumbani</button>
+        </div>
+        <p style="font-size: 14px; color: var(--muted); margin-bottom: 12px;">
+          Kila course ina masomo 5 kamili. Ukishalipa 50 KES inafunguka papo hapo na inaendelea kubaki wazi.
+        </p>
+
+        <div class="form-group" style="margin-bottom: 6px;">
+          <label for="restorePhone">Ulishalipa awali? Weka namba yako ya M-Pesa kufungua:</label>
+          <div style="display: flex; gap: 8px;">
+            <input type="tel" id="restorePhone" placeholder="0712345678" />
+            <button type="button" class="btn btn-secondary" style="width: auto; white-space: nowrap;" onclick="restoreUnlockedCourses()">Fungua</button>
+          </div>
+        </div>
+        <div id="skillsStatusArea"></div>
+      </div>
+
+      <div id="skillsListArea"></div>
+      <div id="courseViewerArea"></div>
+    </section>
+
+    <!-- 5. REPORT BUSINESS MPYA -->
+    <section id="sec-report" class="section">
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Report Business Mpya</h2>
+          <button class="back-link" onclick="showSection('home')">← Nyumbani</button>
+        </div>
+        <p style="font-size: 14px; color: var(--muted); margin-bottom: 14px;">
+          Okoa Wakenya wenzako. Ripoti biashara au namba inayoomba pesa kabla ya kazi au inayoibia watu.
+        </p>
+
+        <form id="reportForm" onsubmit="handleReportSubmit(event)">
+          <div class="form-group">
+            <label for="repName">Jina la Business *</label>
+            <input type="text" id="repName" placeholder="Mfano: Data Entry Fake Ltd" required />
+          </div>
+          <div class="form-group">
+            <label for="repWebsite">Website / Link (kama ipo)</label>
+            <input type="text" id="repWebsite" placeholder="https://... au Telegram/WhatsApp link" />
+          </div>
+          <div class="form-group">
+            <label for="repPhone">Namba ya Simu / Till Yao</label>
+            <input type="text" id="repPhone" placeholder="07XX / Till XXXXXX" />
+          </div>
+          <div class="form-group">
+            <label for="repByPhone">Namba Yako (Hiari)</label>
+            <input type="tel" id="repByPhone" placeholder="0712345678" />
+          </div>
+          <button type="submit" id="btnSubmitReport" class="btn btn-danger">Tuma Ripoti Sasa</button>
+        </form>
+
+        <div id="reportStatusArea"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" id="nav-home" onclick="showSection('home')">
+      <span class="nav-icon">🏠</span>
+      <span>Nyumbani</span>
+    </button>
+    <button class="nav-item" id="nav-check" onclick="showSection('check')">
+      <span class="nav-icon">🔍</span>
+      <span>Check 3/=</span>
+    </button>
+    <button class="nav-item" id="nav-links" onclick="showSection('links')">
+      <span class="nav-icon">🔗</span>
+      <span>Links 3/=</span>
+    </button>
+    <button class="nav-item" id="nav-skills" onclick="showSection('skills')">
+      <span class="nav-icon">🎓</span>
+      <span>Skills 50/=</span>
+    </button>
+    <button class="nav-item" id="nav-report" onclick="showSection('report')">
+      <span class="nav-icon">🚩</span>
+      <span>Report</span>
+    </button>
+  </nav>
+
+  <script>
+    // Full Backend URL Configuration — NEVER fetch("/api/...") alone!
+    const RENDER_BACKEND_URL =
+      window.RENDER_BACKEND_URL ||
+      (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1"
+        ? "http://localhost:5000"
+        : "https://your-render-backend.onrender.com");
+
+    // Global State
+    let selectedLinkSkill = "Article Writing";
+    let allSkillsCache = [];
+    let unlockedSkillIds = JSON.parse(localStorage.getItem("itb_unlocked_skills") || "[]");
+    let activePollingTimer = null;
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function isValidPhoneClient(phone) {
+      const cleaned = String(phone || "").trim().replace(/[\s\-()+]/g, "");
+      return (cleaned.startsWith("07") && cleaned.length === 10) ||
+        (cleaned.startsWith("254") && cleaned.length === 12);
+    }
+
+    function showSection(name) {
+      document.querySelectorAll(".section").forEach((s) => s.classList.remove("active"));
+      document.querySelectorAll(".nav-item").forEach((n) => n.classList.remove("active"));
+
+      const sec = document.getElementById("sec-" + name);
+      const nav = document.getElementById("nav-" + name);
+      if (sec) sec.classList.add("active");
+      if (nav) nav.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      if (name === "skills") {
+        loadSkillsList();
+      }
+    }
+
+    function stopActivePolling() {
+      if (activePollingTimer) {
+        clearInterval(activePollingTimer);
+        activePollingTimer = null;
+      }
+    }
+
+    function pollPaymentStatus(checkoutId, onPaid, onFailed) {
+      stopActivePolling();
+      let attempts = 0;
+      const maxAttempts = 40; // ~100 seconds
+
+      activePollingTimer = setInterval(async () => {
+        attempts++;
+        try {
+          const res = await fetch(RENDER_BACKEND_URL + "/api/payment-status/" + encodeURIComponent(checkoutId));
+          const data = await res.json();
+
+          if (data.status === "paid") {
+            stopActivePolling();
+            onPaid(data);
+            return;
+          }
+          if (data.status === "failed" || attempts >= maxAttempts) {
+            stopActivePolling();
+            onFailed(data.failed_reason || "Malipo hayakufanikiwa au muda umeisha.");
+          }
+        } catch (err) {
+          if (attempts >= maxAttempts) {
+            stopActivePolling();
+            onFailed("Mtandao unasumbua. Jaribu tena.");
+          }
+        }
+      }, 2500);
+    }
+
+    // =====================================================
+    // 1. CHECK BUSINESS (3 KES)
+    // =====================================================
+    function parseBusinessQuery(raw) {
+      const q = String(raw || "").trim();
+      const lower = q.toLowerCase();
+      const isUrl = lower.startsWith("http") || /\.[a-z]{2,}(\/|$)/.test(lower);
+      const isDigits = /^\+?\d[\d\s-]{4,}$/.test(q);
+      return {
+        business_name: q,
+        website: isUrl ? q : "",
+        phone: isDigits ? q : ""
+      };
+    }
+
+    async function handleCheckBusinessSubmit(event) {
+      event.preventDefault();
+      const rawQuery = document.getElementById("bizQuery").value.trim();
+      const mpesaPhone = document.getElementById("checkMpesaPhone").value.trim();
+      const statusArea = document.getElementById("checkStatusArea");
+      const resultArea = document.getElementById("checkResultArea");
+      const btn = document.getElementById("btnPayCheck");
+
+      if (!rawQuery) return;
+      if (!isValidPhoneClient(mpesaPhone)) {
+        statusArea.innerHTML = `<div class="error-box">Weka namba sahihi ya M-Pesa inayoanza na 07 au 254.</div>`;
+        return;
+      }
+
+      resultArea.innerHTML = "";
+      btn.disabled = true;
+      statusArea.innerHTML = `
+        <div class="loading-box">
+          <div class="spinner"></div>
+          <p><strong>Tunatuma ombi la M-Pesa (3 KES)...</strong></p>
+        </div>
+      `;
+
+      try {
+        const payRes = await fetch(RENDER_BACKEND_URL + "/api/pay", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            phone: mpesaPhone,
+            amount: 3,
+            type: "check_business",
+            item_name: rawQuery
+          })
+        });
+        const payData = await payRes.json();
+
+        if (!payRes.ok || !payData.success) {
+          throw new Error(payData.error || "Imeshindwa kutuma STK Push.");
+        }
+
+        statusArea.innerHTML = `
+          <div class="loading-box">
+            <div class="spinner"></div>
+            <p><strong>Tunakutumia prompt kwa simu yako. Weka M-Pesa PIN.</strong></p>
+            <p style="font-size: 13px; margin-top: 6px; color: var(--muted);">Matokeo yatafunguka moja kwa moja baada ya malipo.</p>
+          </div>
+        `;
+
+        pollPaymentStatus(
+          payData.checkout_id,
+          async () => {
+            statusArea.innerHTML = `
+              <div class="loading-box">
+                <div class="spinner"></div>
+                <p><strong>Malipo yamepokelewa! Tunachunguza biashara sasa...</strong></p>
+              </div>
+            `;
+            try {
+              const parsed = parseBusinessQuery(rawQuery);
+              const checkRes = await fetch(RENDER_BACKEND_URL + "/api/check", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  business_name: parsed.business_name,
+                  phone: parsed.phone,
+                  website: parsed.website,
+                  checker_phone: mpesaPhone
+                })
+              });
+              const biz = await checkRes.json();
+              statusArea.innerHTML = "";
+              btn.disabled = false;
+              renderBusinessResult(biz);
+            } catch (err) {
+              btn.disabled = false;
+              statusArea.innerHTML = `<div class="error-box">Hitilafu ya kuchunguza business. <div class="btn-stack"><button class="btn btn-primary" onclick="retryCheckForm()">Jaribu Tena</button></div></div>`;
+            }
+          },
+          () => {
+            btn.disabled = false;
+            statusArea.innerHTML = `
+              <div class="error-box">
+                <p>Malipo hayakufanikiwa. Jaribu Tena</p>
+                <div class="btn-stack">
+                  <button type="button" class="btn btn-primary" onclick="retryCheckForm()">Jaribu Tena</button>
+                </div>
+              </div>
+            `;
+          }
+        );
+      } catch (err) {
+        btn.disabled = false;
+        statusArea.innerHTML = `
+          <div class="error-box">
+            <p>Malipo hayakufanikiwa. Jaribu Tena</p>
+            <p style="font-size: 13px; margin-top: 6px;">${escapeHtml(err.message)}</p>
+            <div class="btn-stack">
+              <button type="button" class="btn btn-primary" onclick="retryCheckForm()">Jaribu Tena</button>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function retryCheckForm() {
+      document.getElementById("checkStatusArea").innerHTML = "";
+      document.getElementById("btnPayCheck").disabled = false;
+    }
+
+    function renderBusinessResult(biz) {
+      const status = ["LEGIT", "CAUTION", "SCAM"].includes(biz.status) ? biz.status : "CAUTION";
+      const asksMoneyText = biz.asks_money_before ? "Ndiyo (Tahadhari!)" : "Hapana";
+      const phoneTillText = [biz.phone, biz.till].filter((v) => v && v !== "Haijulikani" && v !== "N/A").join(" / ") || biz.phone || "Haijulikani";
+
+      document.getElementById("checkResultArea").innerHTML = `
+        <div class="result-card ${status}">
+          <div class="status-banner ${status}">
+            <div class="status-label">${escapeHtml(status)}</div>
+            <div class="score-num">Score: ${escapeHtml(biz.score)} / 100</div>
+          </div>
+
+          <div class="info-row">
+            <div class="info-key">Business Name</div>
+            <div class="info-val">${escapeHtml(biz.name)}</div>
+          </div>
+          <div class="info-row">
+            <div class="info-key">Website</div>
+            <div class="info-val">${escapeHtml(biz.website || "Haijulikani")}</div>
+          </div>
+          <div class="info-row">
+            <div class="info-key">Phone / Till</div>
+            <div class="info-val">${escapeHtml(phoneTillText)}</div>
+          </div>
+          <div class="info-row">
+            <div class="info-key">Miaka Iliyopo</div>
+            <div class="info-val">${escapeHtml(biz.years || "Haijulikani")}</div>
+          </div>
+          <div class="info-row">
+            <div class="info-key">Reviews</div>
+            <div class="info-val">${escapeHtml(biz.reviews || "Hakuna taarifa za kutosha")}</div>
+          </div>
+          <div class="info-row">
+            <div class="info-key">Inaomba pesa kabla ya kazi?</div>
+            <div class="info-val"><strong>${asksMoneyText}</strong></div>
+          </div>
+          <div class="info-row">
+            <div class="info-key">Sababu Kamili</div>
+            <div class="info-val">${escapeHtml(biz.reason)}</div>
+          </div>
+
+          <div class="btn-stack">
+            <button type="button" class="btn btn-primary" onclick="resetCheckBusiness()">Check Business Nyingine</button>
+            <button type="button" class="btn btn-danger" onclick="openReportWithBusiness('${escapeHtml(biz.name)}', '${escapeHtml(biz.website)}', '${escapeHtml(biz.phone)}')">Report Business Mpya</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function resetCheckBusiness() {
+      document.getElementById("bizQuery").value = "";
+      document.getElementById("checkResultArea").innerHTML = "";
+      document.getElementById("checkStatusArea").innerHTML = "";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openReportWithBusiness(name, website, phone) {
+      document.getElementById("repName").value = name && name !== "Haijulikani" ? name : "";
+      document.getElementById("repWebsite").value = website && website !== "Haijulikani" ? website : "";
+      document.getElementById("repPhone").value = phone && phone !== "Haijulikani" ? phone : "";
+      showSection("report");
+    }
+
+    // =====================================================
+    // 2. PATA LINKS ZA KAZI (3 KES)
+    // =====================================================
+    function selectLinkSkill(el) {
+      document.querySelectorAll("#skillCategoryPills .skill-pill").forEach((b) => b.classList.remove("active"));
+      el.classList.add("active");
+      selectedLinkSkill = el.getAttribute("data-skill");
+      document.getElementById("selectedSkillLabel").textContent = selectedLinkSkill;
+      renderLockedLinkCards();
+    }
+
+    function renderLockedLinkCards() {
+      document.getElementById("linksDisplayArea").innerHTML = `
+        <div class="locked-card">🔒 Link #1 (${escapeHtml(selectedLinkSkill)}) — Lipa 3 KES ili uone links</div>
+        <div class="locked-card">🔒 Link #2 (${escapeHtml(selectedLinkSkill)}) — Lipa 3 KES ili uone links</div>
+        <div class="locked-card">🔒 Link #3 (${escapeHtml(selectedLinkSkill)}) — Lipa 3 KES ili uone links</div>
+      `;
+    }
+
+    async function handleLegitLinksSubmit(event) {
+      event.preventDefault();
+      const phone = document.getElementById("linksMpesaPhone").value.trim();
+      const statusArea = document.getElementById("linksStatusArea");
+      const btn = document.getElementById("btnPayLinks");
+
+      if (!isValidPhoneClient(phone)) {
+        statusArea.innerHTML = `<div class="error-box">Weka namba sahihi ya M-Pesa inayoanza na 07 au 254.</div>`;
+        return;
+      }
+
+      renderLockedLinkCards();
+      btn.disabled = true;
+      statusArea.innerHTML = `
+        <div class="loading-box">
+          <div class="spinner"></div>
+          <p><strong>Tunatuma ombi la M-Pesa (3 KES)...</strong></p>
+        </div>
+      `;
+
+      try {
+        const payRes = await fetch(RENDER_BACKEND_URL + "/api/pay-legit-links", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            phone,
+            skill_category: selectedLinkSkill,
+            amount: 3
+          })
+        });
+        const payData = await payRes.json();
+
+        if (!payRes.ok || !payData.success) {
+          throw new Error(payData.error || "Imeshindwa kutuma STK Push.");
+        }
+
+        statusArea.innerHTML = `
+          <div class="loading-box">
+            <div class="spinner"></div>
+            <p><strong>Tunakutumia prompt kwa simu yako. Weka M-Pesa PIN.</strong></p>
+            <p style="font-size: 13px; margin-top: 6px; color: var(--muted);">AI itakuletea links 3 za legit mara tu ukimaliza kulipa.</p>
+          </div>
+        `;
+
+        pollPaymentStatus(
+          payData.checkout_id,
+          async () => {
+            statusArea.innerHTML = `
+              <div class="loading-box">
+                <div class="spinner"></div>
+                <p><strong>Malipo yamepokelewa! AI inafanya utafiti wa links 3 za ${escapeHtml(selectedLinkSkill)}...</strong></p>
+              </div>
+            `;
+            try {
+              const linksRes = await fetch(
+                RENDER_BACKEND_URL +
+                  "/api/legit-links/" +
+                  encodeURIComponent(selectedLinkSkill) +
+                  "?phone=" +
+                  encodeURIComponent(phone) +
+                  "&checkout_id=" +
+                  encodeURIComponent(payData.checkout_id)
+              );
+              const linksData = await linksRes.json();
+
+              if (!linksRes.ok || !linksData.links) {
+                throw new Error(linksData.error || "Lipa kwanza");
+              }
+
+              btn.disabled = false;
+              statusArea.innerHTML = `<div class="success-box">✅ Links 3 zilizothibitishwa kwa ${escapeHtml(selectedLinkSkill)} ziko tayari hapa chini!</div>`;
+              renderUnlockedLegitLinks(linksData.links);
+            } catch (err) {
+              btn.disabled = false;
+              statusArea.innerHTML = `<div class="error-box">${escapeHtml(err.message)}</div>`;
+            }
+          },
+          () => {
+            btn.disabled = false;
+            statusArea.innerHTML = `
+              <div class="error-box">
+                <p>Malipo hayakufanikiwa. Jaribu Tena</p>
+                <div class="btn-stack">
+                  <button type="button" class="btn btn-primary" onclick="retryLinksForm()">Jaribu Tena</button>
+                </div>
+              </div>
+            `;
+          }
+        );
+      } catch (err) {
+        btn.disabled = false;
+        statusArea.innerHTML = `
+          <div class="error-box">
+            <p>Malipo hayakufanikiwa. Jaribu Tena</p>
+            <p style="font-size: 13px; margin-top: 6px;">${escapeHtml(err.message)}</p>
+            <div class="btn-stack">
+              <button type="button" class="btn btn-primary" onclick="retryLinksForm()">Jaribu Tena</button>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function retryLinksForm() {
+      document.getElementById("linksStatusArea").innerHTML = "";
+      document.getElementById("btnPayLinks").disabled = false;
+    }
+
+    function renderUnlockedLegitLinks(links) {
+      const container = document.getElementById("linksDisplayArea");
+      container.innerHTML = links
+        .slice(0, 3)
+        .map(
+          (l, idx) => `
+          <div class="link-card">
+            <h3>${idx + 1}. ${escapeHtml(l.website_name)}</h3>
+            <p><strong>Website URL:</strong> <a href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer" style="color: var(--green); font-weight: 800;">${escapeHtml(l.url)}</a></p>
+            <p><strong>Utakachofanya:</strong> ${escapeHtml(l.what_to_do)}</p>
+            <p><strong>Jinsi Unavyolipwa:</strong> ${escapeHtml(l.how_paid)}</p>
+            <p><strong>Kwa nini ni Legit:</strong> ${escapeHtml(l.why_legit)}</p>
+            <div class="btn-stack">
+              <a class="btn btn-primary" href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">Fungua Website →</a>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    // =====================================================
+    // 3. SKILLS / COURSES (50 KES each)
+    // =====================================================
+    async function loadSkillsList() {
+      const listArea = document.getElementById("skillsListArea");
+      const viewerArea = document.getElementById("courseViewerArea");
+      viewerArea.innerHTML = "";
+
+      if (allSkillsCache.length === 0) {
+        listArea.innerHTML = `<div class="loading-box"><div class="spinner"></div><p>Tunapakia courses...</p></div>`;
+      }
+
+      try {
+        const res = await fetch(RENDER_BACKEND_URL + "/api/skills");
+        const skills = await res.json();
+        allSkillsCache = Array.isArray(skills) ? skills : [];
+        renderSkillsCards();
+      } catch (err) {
+        listArea.innerHTML = `<div class="error-box">Imeshindwa kupakia courses. Hakikisha server iko hai.</div>`;
+      }
+    }
+
+    function renderSkillsCards() {
+      const listArea = document.getElementById("skillsListArea");
+      listArea.innerHTML = allSkillsCache
+        .map((skill) => {
+          const isUnlocked = unlockedSkillIds.includes(skill.id);
+          return `
+            <div class="course-card">
+              <div class="card-top">
+                <span class="card-title">${escapeHtml(skill.title)}</span>
+                <span class="${isUnlocked ? "badge-unlocked" : "badge-locked"}">
+                  ${isUnlocked ? "✅ UNLOCKED" : "🔒 50 KES"}
+                </span>
+              </div>
+              <p class="card-desc">${escapeHtml(skill.description)}</p>
+              ${
+                isUnlocked
+                  ? `<button type="button" class="btn btn-primary" onclick="openCourse(${skill.id})">Soma Masomo 5 Sasa →</button>`
+                  : `
+                    <div class="form-group" style="margin-bottom: 10px;">
+                      <input type="tel" id="skillPhone-${skill.id}" placeholder="Weka namba ya M-Pesa (07XX)" />
+                    </div>
+                    <button type="button" class="btn btn-primary" id="btnBuySkill-${skill.id}" onclick="buySkillCourse(${skill.id})">Lipa 50 KES Kufungua</button>
+                  `
+              }
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    async function buySkillCourse(skillId) {
+      const skill = allSkillsCache.find((s) => s.id === skillId);
+      if (!skill) return;
+
+      const phoneInput = document.getElementById(`skillPhone-${skillId}`);
+      const phone = phoneInput ? phoneInput.value.trim() : "";
+      const statusArea = document.getElementById("skillsStatusArea");
+      const btn = document.getElementById(`btnBuySkill-${skillId}`);
+
+      if (!isValidPhoneClient(phone)) {
+        statusArea.innerHTML = `<div class="error-box">Weka namba sahihi ya M-Pesa inayoanza na 07 au 254.</div>`;
+        return;
+      }
+
+      btn.disabled = true;
+      statusArea.innerHTML = `
+        <div class="loading-box">
+          <div class="spinner"></div>
+          <p><strong>Tunakutumia prompt kwa simu yako. Weka M-Pesa PIN (50 KES).</strong></p>
+        </div>
+      `;
+
+      try {
+        const payRes = await fetch(RENDER_BACKEND_URL + "/api/pay", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            phone,
+            amount: 50,
+            type: "skill_course",
+            item_name: skill.title,
+            skill_category: skill.title
+          })
+        });
+        const payData = await payRes.json();
+
+        if (!payRes.ok || !payData.success) {
+          throw new Error(payData.error || "Imeshindwa kutuma STK Push.");
+        }
+
+        pollPaymentStatus(
+          payData.checkout_id,
+          () => {
+            btn.disabled = false;
+            if (!unlockedSkillIds.includes(skillId)) {
+              unlockedSkillIds.push(skillId);
+              localStorage.setItem("itb_unlocked_skills", JSON.stringify(unlockedSkillIds));
+            }
+            statusArea.innerHTML = `<div class="success-box">🎉 Hongera! Course ya ${escapeHtml(skill.title)} imefunguka na itabaki wazi!</div>`;
+            renderSkillsCards();
+            openCourse(skillId);
+          },
+          () => {
+            btn.disabled = false;
+            statusArea.innerHTML = `
+              <div class="error-box">
+                <p>Malipo hayakufanikiwa. Jaribu Tena</p>
+              </div>
+            `;
+          }
+        );
+      } catch (err) {
+        btn.disabled = false;
+        statusArea.innerHTML = `<div class="error-box">Malipo hayakufanikiwa. Jaribu Tena (${escapeHtml(err.message)})</div>`;
+      }
+    }
+
+    async function restoreUnlockedCourses() {
+      const phone = document.getElementById("restorePhone").value.trim();
+      const statusArea = document.getElementById("skillsStatusArea");
+      if (!isValidPhoneClient(phone)) {
+        statusArea.innerHTML = `<div class="error-box">Weka namba sahihi ya M-Pesa (07XX au 254...).</div>`;
+        return;
+      }
+      try {
+        const res = await fetch(RENDER_BACKEND_URL + "/api/unlocked-skills/" + encodeURIComponent(phone));
+        const data = await res.json();
+        const ids = data.unlocked_skill_ids || [];
+        if (ids.length === 0) {
+          statusArea.innerHTML = `<div class="error-box">Hakuna course iliyolipiwa kwa namba hii bado.</div>`;
+          return;
+        }
+        ids.forEach((id) => {
+          if (!unlockedSkillIds.includes(id)) unlockedSkillIds.push(id);
+        });
+        localStorage.setItem("itb_unlocked_skills", JSON.stringify(unlockedSkillIds));
+        statusArea.innerHTML = `<div class="success-box">✅ Courses ${ids.length} zimerejeshwa na kufunguka!</div>`;
+        renderSkillsCards();
+      } catch (err) {
+        statusArea.innerHTML = `<div class="error-box">Imeshindwa kukagua malipo ya awali.</div>`;
+      }
+    }
+
+    async function openCourse(skillId) {
+      if (!unlockedSkillIds.includes(skillId)) return;
+      const listArea = document.getElementById("skillsListArea");
+      const viewerArea = document.getElementById("courseViewerArea");
+
+      try {
+        const res = await fetch(RENDER_BACKEND_URL + "/api/skills/" + encodeURIComponent(skillId));
+        const skill = await res.json();
+        const lessons = skill?.content?.lessons || [];
+
+        listArea.style.display = "none";
+        viewerArea.innerHTML = `
+          <div class="panel">
+            <div class="panel-header">
+              <h2>${escapeHtml(skill.title)}</h2>
+              <button class="back-link" onclick="closeCourseViewer()">← Courses Zote</button>
+            </div>
+            <p style="font-size: 14px; color: var(--muted); margin-bottom: 16px;">${escapeHtml(skill.content?.overview || skill.description)}</p>
+            ${lessons
+              .map(
+                (lesson) => `
+                <div class="lesson-card">
+                  <h4>${escapeHtml(lesson.title)}</h4>
+                  <p style="font-style: italic; color: var(--muted);">${escapeHtml(lesson.summary)}</p>
+                  ${(lesson.body || []).map((para) => `<p>${escapeHtml(para)}</p>`).join("")}
+                </div>
+              `
+              )
+              .join("")}
+            <button type="button" class="btn btn-secondary" onclick="closeCourseViewer()">← Rudi Kwenye Courses</button>
+          </div>
+        `;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } catch (err) {
+        viewerArea.innerHTML = `<div class="error-box">Imeshindwa kufungua masomo.</div>`;
+      }
+    }
+
+    function closeCourseViewer() {
+      document.getElementById("courseViewerArea").innerHTML = "";
+      document.getElementById("skillsListArea").style.display = "block";
+    }
+
+    // =====================================================
+    // 4. REPORT BUSINESS MPYA
+    // =====================================================
+    async function handleReportSubmit(event) {
+      event.preventDefault();
+      const business_name = document.getElementById("repName").value.trim();
+      const website = document.getElementById("repWebsite").value.trim();
+      const phone = document.getElementById("repPhone").value.trim();
+      const reported_by_phone = document.getElementById("repByPhone").value.trim();
+      const statusArea = document.getElementById("reportStatusArea");
+      const btn = document.getElementById("btnSubmitReport");
+
+      btn.disabled = true;
+      statusArea.innerHTML = `<div class="loading-box"><div class="spinner"></div><p>Tunatuma ripoti yako...</p></div>`;
+
+      try {
+        const res = await fetch(RENDER_BACKEND_URL + "/api/report", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ business_name, website, phone, reported_by_phone })
+        });
+        const data = await res.json();
+        btn.disabled = false;
+
+        if (!res.ok || !data.success) {
+          throw new Error(data.error || "Imeshindwa kutuma ripoti.");
+        }
+
+        document.getElementById("reportForm").reset();
+        statusArea.innerHTML = `<div class="success-box">✅ Asante! Ripoti yako imepokelewa na itasaidia kulinda Wakenya wengine.</div>`;
+      } catch (err) {
+        btn.disabled = false;
+        statusArea.innerHTML = `<div class="error-box">${escapeHtml(err.message)}</div>`;
+      }
+    }
+  </script>
+</body>
+</html>
