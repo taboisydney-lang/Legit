@@ -1,0 +1,12 @@
+
+{
+"name": "Is This Business?",
+"short_name": "Legit",
+"start_url": "/",
+"display": "standalone",
+"background_color": "#0f5132",
+"theme_color": "#0f5132",
+"icons": [
+{ "src": "/icon.png", "sizes": "512x512", "type": "image/png" }
+]
+}
