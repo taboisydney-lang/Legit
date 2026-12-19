@@ -1,6 +1,27 @@
 <!DOCTYPE html>
 <html lang="sw">
-<head><link rel="manifest" href="/manifest.json">
+<head>
+
+
+
+<script>
+document.addEventListener('click', function(e) {
+  if (!navigator.onLine) {
+    let t = e.target.closest('a, button, input[type=submit]');
+    if (t) {
+      e.preventDefault();
+      alert('You are currently offline, please check your internet connection');
+    }
+  }
+});
+document.addEventListener('submit', function(e) {
+  if (!navigator.onLine) {
+    e.preventDefault();
+    alert('You are currently offline, please check your internet connection');
+  }
+});
+</script>
+</script><link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#0f5132">
 <link rel="apple-touch-icon" href="/icon.png">
   <meta charset="UTF-8" />
